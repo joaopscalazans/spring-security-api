@@ -2,6 +2,7 @@ package com.joaopscalazans.security_user_api.controller;
 
 import com.joaopscalazans.security_user_api.dto.UserDTO;
 import com.joaopscalazans.security_user_api.entityjpa.User;
+import com.joaopscalazans.security_user_api.service.AuthenticationService;
 import com.joaopscalazans.security_user_api.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,14 +15,22 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("auth")
 public class AuthController {
 
-    private UserService userService;
+    private final UserService userService;
+    private final AuthenticationService authenticationService;
 
-    public AuthController(UserService userService) {
+    public AuthController(UserService userService, AuthenticationService authenticationService) {
         this.userService = userService;
+        this.authenticationService = authenticationService;
     }
 
    @PostMapping("register")
     public ResponseEntity<User> register(@RequestBody UserDTO user) {
        return ResponseEntity.status(HttpStatus.CREATED).body(userService.registerUser(user));
+   }
+
+   @PostMapping("login")
+    public ResponseEntity<String> login(@RequestBody UserDTO user) {
+        String message = authenticationService.login(user);
+        return ResponseEntity.status(HttpStatus.OK).body(message);
    }
 }
