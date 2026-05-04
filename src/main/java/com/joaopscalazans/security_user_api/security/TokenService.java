@@ -17,11 +17,9 @@ public class TokenService {
 
     private final String TOKEN_SECRET;
     private final String ISSUER = "security_user_api";
-    private final UserRepository userRepository;
 
-    public TokenService(@Value("${dev.key.jwt}") String tokenSecret, UserRepository userRepository) {
+    public TokenService(@Value("${dev.key.jwt}") String tokenSecret) {
         this.TOKEN_SECRET = tokenSecret;
-        this.userRepository = userRepository;
     }
 
     public String generateToken(UserDetailsImpl userDetails) {
@@ -53,6 +51,7 @@ public class TokenService {
                     .verify(token)
                     .getSubject();
         }catch (JWTVerificationException e) {
+            System.err.println("JWT Verification EXCEPTION;:" + e.getMessage());
             return null;
         }
     }

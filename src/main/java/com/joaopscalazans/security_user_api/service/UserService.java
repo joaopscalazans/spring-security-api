@@ -1,10 +1,10 @@
 package com.joaopscalazans.security_user_api.service;
 
-import com.joaopscalazans.security_user_api.dto.LoginDTO;
 import com.joaopscalazans.security_user_api.dto.RegisterDTO;
 import com.joaopscalazans.security_user_api.dto.UserDTO;
 import com.joaopscalazans.security_user_api.entityjpa.User;
 import com.joaopscalazans.security_user_api.entityjpa.UserRole;
+import com.joaopscalazans.security_user_api.exception.BusinessException;
 import com.joaopscalazans.security_user_api.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -24,10 +24,10 @@ public class UserService {
 
    public User registerUser(RegisterDTO dto) {
        if(dto.username() == null || dto.password() == null) {
-           throw new RuntimeException("User is null");
+           throw new BusinessException("User is null");
        }
        if(userRepository.findByUsername(dto.username()).isPresent()) {
-           throw new RuntimeException("User is already exists");
+           throw new BusinessException("User is already exists");
        }
        var hash =  passwordEncoder.encode(dto.password());
        User user = new User(dto.username(), hash, dto.name(), UserRole.USER);
@@ -36,7 +36,7 @@ public class UserService {
 
    public UserDTO updateUser(String username,UserDTO dto) {
        User user = userRepository.findByUsername(username)
-               .orElseThrow(() -> new RuntimeException("User not found"));
+               .orElseThrow(() -> new BusinessException("User not found"));
        ifIsNotNull(user::setUsername, dto.username());
        ifIsNotNull(user::setName,dto.name());
        ifIsNotNull(user::setPhone,dto.phone());
@@ -56,7 +56,7 @@ public class UserService {
 
    public UserDTO findByUsername(String username) {
        User user = userRepository.findByUsername(username)
-               .orElseThrow(() -> new RuntimeException("User not found"));
+               .orElseThrow(() -> new BusinessException("User not found"));
        return new UserDTO(
                user.getName()
                ,user.getUsername()

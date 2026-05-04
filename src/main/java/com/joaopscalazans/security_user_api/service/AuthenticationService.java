@@ -2,6 +2,7 @@ package com.joaopscalazans.security_user_api.service;
 
 import com.joaopscalazans.security_user_api.dto.TokenJwtDTO;
 import com.joaopscalazans.security_user_api.dto.LoginDTO;
+import com.joaopscalazans.security_user_api.exception.BusinessException;
 import com.joaopscalazans.security_user_api.security.TokenService;
 import com.joaopscalazans.security_user_api.security.UserDetailsImpl;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -21,7 +22,7 @@ public class AuthenticationService {
 
     public TokenJwtDTO login(LoginDTO dto) {
         if(dto.username() == null || dto.password() == null) {
-            throw new RuntimeException("Invalid username or password");
+            throw new BusinessException("Invalid username or password");
         }
         try{
             UsernamePasswordAuthenticationToken usernamePassword = new UsernamePasswordAuthenticationToken(dto.username(), dto.password());
@@ -29,7 +30,7 @@ public class AuthenticationService {
             String token = tokenService.generateToken((UserDetailsImpl) authenticated.getPrincipal());
             return new TokenJwtDTO(token);
         }catch (Exception e){
-            throw new RuntimeException("Invalid username or password:" + e.getMessage());
+            throw new BusinessException("Invalid username or password:");
         }
     }
 }
