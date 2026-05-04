@@ -1,6 +1,6 @@
 package com.joaopscalazans.security_user_api.security;
 
-import com.joaopscalazans.security_user_api.entityjpa.User;
+import com.joaopscalazans.security_user_api.entityjpa.user.User;
 import com.joaopscalazans.security_user_api.repository.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -38,9 +38,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     SecurityContextHolder.getContext().setAuthentication(authentication);
                 }
             }
-        }catch (Exception e){
-            System.out.println("JWT error: " + e.getMessage());
-        }
+        }catch (Exception e){}
         filterChain.doFilter(request, response);
     }
 

@@ -4,8 +4,7 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTCreationException;
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.joaopscalazans.security_user_api.entityjpa.User;
-import com.joaopscalazans.security_user_api.repository.UserRepository;
+import com.joaopscalazans.security_user_api.exception.BusinessException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -22,19 +21,17 @@ public class TokenService {
         this.TOKEN_SECRET = tokenSecret;
     }
 
-    public String generateToken(UserDetailsImpl userDetails) {
+    public String generateToken(String username) {
         try {
             Algorithm algorithm = Algorithm.HMAC256(TOKEN_SECRET);
             return JWT
                     .create()
                     .withIssuer(ISSUER)
                     .withExpiresAt(expiresAt())
-                    .withClaim("id",userDetails.getUser().getId())
-                    .withSubject(userDetails.getUsername())
+                    .withSubject(username)
                     .sign(algorithm);
         }catch (JWTCreationException e) {
-            System.err.println("JWT CREATION EXCEPTION;:" + e.getMessage());
-            return null;
+            throw new BusinessException("Error creating token");
         }
     }
 
@@ -51,7 +48,6 @@ public class TokenService {
                     .verify(token)
                     .getSubject();
         }catch (JWTVerificationException e) {
-            System.err.println("JWT Verification EXCEPTION;:" + e.getMessage());
             return null;
         }
     }

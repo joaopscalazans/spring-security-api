@@ -1,6 +1,7 @@
 package com.joaopscalazans.security_user_api.controller;
 
-import com.joaopscalazans.security_user_api.dto.UserDTO;
+import com.joaopscalazans.security_user_api.dto.UserResponse;
+import com.joaopscalazans.security_user_api.dto.UserUpdate;
 import com.joaopscalazans.security_user_api.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -17,13 +18,13 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<UserDTO> me(Authentication authentication) {
+    public ResponseEntity<UserResponse> me(Authentication authentication) {
         return ResponseEntity.ok(userService.findByUsername(authentication.getName()));
     }
 
     @PatchMapping
-    public ResponseEntity<UserDTO> update(@RequestBody UserDTO userDTO, Authentication authentication) {
-        return ResponseEntity.ok(userService.updateUser(authentication.getName(),userDTO));
+    public ResponseEntity<UserResponse> update(@RequestBody UserUpdate dto, Authentication authentication) {
+        return ResponseEntity.ok(userService.updateUser(authentication.getName(),dto));
     }
 
 }

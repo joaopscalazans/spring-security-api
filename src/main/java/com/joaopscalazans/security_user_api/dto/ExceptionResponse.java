@@ -2,7 +2,7 @@ package com.joaopscalazans.security_user_api.dto;
 
 import java.time.LocalDateTime;
 
-public record ExceptionDTO(
+public record ExceptionResponse(
         LocalDateTime timestamp,
         int status,
         String error,

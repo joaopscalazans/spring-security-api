@@ -1,6 +1,6 @@
 package com.joaopscalazans.security_user_api.security;
 
-import com.joaopscalazans.security_user_api.entityjpa.User;
+import com.joaopscalazans.security_user_api.entityjpa.user.User;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;

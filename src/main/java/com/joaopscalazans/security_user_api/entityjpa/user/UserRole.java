@@ -1,4 +1,4 @@
-package com.joaopscalazans.security_user_api.entityjpa;
+package com.joaopscalazans.security_user_api.entityjpa.user;
 
 public enum UserRole {
     USER("ROLE_USER"),

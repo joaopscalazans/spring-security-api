@@ -1,8 +1,8 @@
 package com.joaopscalazans.security_user_api.security;
 
 
-import com.joaopscalazans.security_user_api.dto.ExceptionDTO;
-import com.joaopscalazans.security_user_api.entityjpa.UserRole;
+import com.joaopscalazans.security_user_api.dto.ExceptionResponse;
+import com.joaopscalazans.security_user_api.entityjpa.user.UserRole;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -44,7 +44,7 @@ public class SecurityConfiguration {
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> {
-                            ExceptionDTO err = new ExceptionDTO(
+                            ExceptionResponse err = new ExceptionResponse(
                                     LocalDateTime.now(),
                                     HttpStatus.UNAUTHORIZED.value(),
                                     "UNAUTHORIZED",

@@ -1,6 +1,6 @@
 package com.joaopscalazans.security_user_api.repository;
 
-import com.joaopscalazans.security_user_api.entityjpa.User;
+import com.joaopscalazans.security_user_api.entityjpa.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

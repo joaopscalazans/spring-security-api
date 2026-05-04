@@ -1,13 +1,15 @@
 package com.joaopscalazans.security_user_api.service;
 
-import com.joaopscalazans.security_user_api.dto.RegisterDTO;
-import com.joaopscalazans.security_user_api.dto.UserDTO;
-import com.joaopscalazans.security_user_api.entityjpa.User;
-import com.joaopscalazans.security_user_api.entityjpa.UserRole;
+import com.joaopscalazans.security_user_api.dto.RegisterRequest;
+import com.joaopscalazans.security_user_api.dto.UserResponse;
+import com.joaopscalazans.security_user_api.dto.UserUpdate;
+import com.joaopscalazans.security_user_api.entityjpa.user.User;
+import com.joaopscalazans.security_user_api.entityjpa.user.UserRole;
 import com.joaopscalazans.security_user_api.exception.BusinessException;
 import com.joaopscalazans.security_user_api.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.function.Consumer;
 
@@ -21,8 +23,8 @@ public class UserService {
        this.userRepository = userRepository;
        this.passwordEncoder = passwordEncoder;
    }
-
-   public User registerUser(RegisterDTO dto) {
+    @Transactional
+   public User registerUser(RegisterRequest dto) {
        if(dto.username() == null || dto.password() == null) {
            throw new BusinessException("User is null");
        }
@@ -33,8 +35,8 @@ public class UserService {
        User user = new User(dto.username(), hash, dto.name(), UserRole.USER);
        return userRepository.save(user);
    }
-
-   public UserDTO updateUser(String username,UserDTO dto) {
+    @Transactional
+   public UserResponse updateUser(String username, UserUpdate dto) {
        User user = userRepository.findByUsername(username)
                .orElseThrow(() -> new BusinessException("User not found"));
        ifIsNotNull(user::setUsername, dto.username());
@@ -42,7 +44,7 @@ public class UserService {
        ifIsNotNull(user::setPhone,dto.phone());
 
        User userUpdated = userRepository.save(user);
-       return new UserDTO(
+       return new UserResponse(
                userUpdated.getName(),
                userUpdated.getUsername(),
                userUpdated.getPhone());
@@ -54,10 +56,10 @@ public class UserService {
        }
    }
 
-   public UserDTO findByUsername(String username) {
+   public UserResponse findByUsername(String username) {
        User user = userRepository.findByUsername(username)
                .orElseThrow(() -> new BusinessException("User not found"));
-       return new UserDTO(
+       return new UserResponse(
                user.getName()
                ,user.getUsername()
                ,user.getPhone());
