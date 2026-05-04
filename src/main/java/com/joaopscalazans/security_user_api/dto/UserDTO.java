@@ -1,4 +1,4 @@
 package com.joaopscalazans.security_user_api.dto;
 
-public record UserDTO(String username, String password) {
+public record UserDTO(String name,String username, String phone) {
 }

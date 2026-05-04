@@ -1,7 +1,8 @@
 package com.joaopscalazans.security_user_api.controller;
 
+import com.joaopscalazans.security_user_api.dto.RegisterDTO;
 import com.joaopscalazans.security_user_api.dto.TokenJwtDTO;
-import com.joaopscalazans.security_user_api.dto.UserDTO;
+import com.joaopscalazans.security_user_api.dto.LoginDTO;
 import com.joaopscalazans.security_user_api.entityjpa.User;
 import com.joaopscalazans.security_user_api.service.AuthenticationService;
 import com.joaopscalazans.security_user_api.service.UserService;
@@ -25,12 +26,12 @@ public class AuthController {
     }
 
    @PostMapping("register")
-    public ResponseEntity<User> register(@RequestBody UserDTO user) {
+    public ResponseEntity<User> register(@RequestBody RegisterDTO user) {
        return ResponseEntity.status(HttpStatus.CREATED).body(userService.registerUser(user));
    }
 
    @PostMapping("login")
-    public ResponseEntity<TokenJwtDTO> login(@RequestBody UserDTO user) {
+    public ResponseEntity<TokenJwtDTO> login(@RequestBody LoginDTO user) {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(authenticationService.login(user));
